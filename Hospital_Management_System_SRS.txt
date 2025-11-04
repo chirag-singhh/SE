@@ -1,0 +1,258 @@
+SOFTWARE REQUIREMENTS SPECIFICATION (SRS)
+
+For Hospital Management System
+
+1. Introduction
+
+1.1 Purpose
+
+The purpose of this Software Requirements Specification (SRS) document
+is to outline the requirements for the Hospital Management System (HMS).
+The HMS is designed to provide a comprehensive solution for managing
+hospital operations, including patient information, doctor scheduling,
+billing, pharmacy management, and laboratory data. The system aims to
+improve the overall efficiency and accuracy of hospital administration
+by reducing manual effort and minimizing human errors.
+
+1.2 Scope
+
+The Hospital Management System is an integrated information system
+designed to manage the administrative, financial, and clinical aspects
+of a hospital. It automates day-to-day operations such as patient
+registration, appointment booking, discharge details, report generation,
+and data storage. The HMS will be accessible to different users
+including administrators, doctors, nurses, receptionists, pharmacists,
+and patients.
+
+The main objectives of the system are: - To reduce manual paperwork. -
+To ensure accuracy in patient and billing data. - To improve
+decision-making through real-time data. - To provide easy access to
+medical records. - To enhance coordination among departments.
+
+1.3 Definitions, Acronyms, and Abbreviations
+
+-   HMS: Hospital Management System
+-   DBMS: Database Management System
+-   GUI: Graphical User Interface
+-   SQL: Structured Query Language
+-   OTP: One-Time Password
+
+1.4 References
+
+-   IEEE Software Engineering Standards, IEEE Std 830-1998
+-   Hospital Information System Design Guidelines, WHO 2023
+
+1.5 Overview
+
+This document provides a detailed description of the system’s
+functionalities, interfaces, constraints, and dependencies. It also
+includes use case diagrams, user requirements, and system requirements
+to guide the software design and development.
+
+------------------------------------------------------------------------
+
+2. Overall Description
+
+2.1 Product Perspective
+
+The HMS is a standalone web-based system that will interact with
+databases, laboratory equipment, and external billing APIs. The system
+will store all patient and hospital data in a secure centralized
+database. It will follow a modular structure with the following
+components: 1. Patient Management Module 2. Doctor Management Module 3.
+Appointment Scheduling Module 4. Billing and Payments Module 5. Pharmacy
+Management Module 6. Laboratory Module 7. Report Generation Module
+
+2.2 Product Functions
+
+-   Patient registration, profile management, and medical record
+    tracking.
+-   Appointment booking and doctor scheduling.
+-   Billing generation, payment processing, and receipts.
+-   Pharmacy stock management and medicine distribution tracking.
+-   Laboratory test scheduling and report uploading.
+-   Admin dashboard for monitoring hospital performance and analytics.
+
+2.3 User Characteristics
+
+  -----------------------------------------------------------------------
+  User Type                          Description
+  ---------------------------------- ------------------------------------
+  Administrator                      Manages user roles, hospital data,
+                                     and settings.
+
+  Doctor                             Views patient details, updates
+                                     diagnoses, and prescribes medicines.
+
+  Nurse                              Assists in patient management and
+                                     record updates.
+
+  Receptionist                       Handles appointments and patient
+                                     registration.
+
+  Pharmacist                         Manages medicines and prescriptions.
+
+  Patient                            Views appointments, bills, and
+                                     reports.
+  -----------------------------------------------------------------------
+
+2.4 Constraints
+
+-   The system should comply with data privacy laws (HIPAA/GDPR).
+-   It must be available 24/7 with 99% uptime.
+-   All critical data must be backed up daily.
+-   Authentication and role-based access are mandatory.
+
+2.5 Assumptions and Dependencies
+
+-   Users have access to internet and modern browsers.
+-   The hospital provides valid data for registration.
+-   Third-party payment gateways are available for billing.
+
+------------------------------------------------------------------------
+
+3. Specific Requirements
+
+3.1 Functional Requirements
+
+3.1.1 Patient Management
+
+-   The system shall allow the receptionist to register a new patient
+    with personal and contact details.
+-   The system shall store the patient’s medical history and treatment
+    details.
+-   Patients shall be able to log in and view their reports.
+
+3.1.2 Doctor Management
+
+-   Doctors shall be able to view their appointment schedule.
+-   The system shall allow doctors to record diagnoses and prescribe
+    medications.
+-   Doctors can request tests or refer patients to specialists.
+
+3.1.3 Appointment Scheduling
+
+-   The system shall provide a calendar view for doctors and patients.
+-   Appointments shall be booked based on doctor availability.
+-   Automatic SMS or email reminders shall be sent to patients.
+
+3.1.4 Billing and Payments
+
+-   The system shall generate invoices automatically based on services.
+-   Payment history shall be stored securely.
+-   Integration with payment gateways shall be supported.
+
+3.1.5 Pharmacy Module
+
+-   The system shall maintain a database of medicines with stock
+    quantities.
+-   Automatic alerts shall be generated when stock is low.
+-   Sales reports shall be generated daily.
+
+3.1.6 Laboratory Module
+
+-   The system shall store test results and associate them with patient
+    records.
+-   Technicians can upload reports in PDF format.
+-   Doctors can access lab results from their dashboards.
+
+3.1.7 Reports
+
+-   The system shall generate monthly, quarterly, and annual reports.
+-   Reports shall include patient counts, revenue, and expenses.
+
+3.2 Non-Functional Requirements
+
+3.2.1 Performance Requirements
+
+-   The system should handle up to 1000 concurrent users.
+-   Average response time should not exceed 2 seconds.
+
+3.2.2 Security Requirements
+
+-   Role-based authentication must be enforced.
+-   Data transmission should be encrypted using SSL/TLS.
+-   Passwords must be hashed and salted.
+
+3.2.3 Reliability
+
+-   The system shall recover from failures within 5 minutes.
+-   Backup data must be available in case of system crash.
+
+3.2.4 Usability
+
+-   The interface shall be intuitive and mobile responsive.
+-   Training manuals and help documentation shall be provided.
+
+3.2.5 Maintainability
+
+-   The system shall be modular and easily upgradable.
+-   Proper documentation shall be maintained for future updates.
+
+------------------------------------------------------------------------
+
+4. System Design Constraints
+
+-   Developed using MERN Stack (MongoDB, Express, React, Node.js).
+-   Deployment on a secure cloud server (AWS, Azure, or GCP).
+-   Database must follow normalization standards for efficiency.
+
+------------------------------------------------------------------------
+
+5. External Interface Requirements
+
+5.1 User Interface
+
+The system will have an interactive dashboard for different users. Each
+role will have customized menus and features. The interface will use
+modern UI frameworks like React with Material UI or Bootstrap for
+consistency.
+
+5.2 Hardware Interface
+
+-   Minimum server specification: 8GB RAM, 4-core CPU, 200GB storage.
+-   Client devices: Any modern device with a web browser.
+
+5.3 Software Interface
+
+-   Operating System: Windows/Linux
+-   Database: MongoDB or MySQL
+-   Frontend: ReactJS
+-   Backend: Node.js with Express
+
+5.4 Communication Interfaces
+
+-   HTTPS protocol for secure communication.
+-   SMTP for email notifications.
+-   API integration for third-party billing and pharmacy management.
+
+------------------------------------------------------------------------
+
+6. Other Requirements
+
+-   The system shall comply with hospital data privacy policies.
+-   It shall include an audit log for all user actions.
+-   Future scalability for integration with IoT health devices is
+    expected.
+
+------------------------------------------------------------------------
+
+7. Appendix
+
+7.1 Future Enhancements
+
+-   Integration with wearable health monitoring devices.
+-   AI-based health diagnostics and prediction tools.
+-   Mobile app version for Android and iOS.
+
+7.2 Glossary
+
+-   Appointment: Scheduled meeting between doctor and patient.
+-   Prescription: Document containing recommended medicines.
+-   Audit Log: Record of user activities for accountability.
+
+------------------------------------------------------------------------
+
+Prepared By: Project Development Team
+Version: 1.0
+Date: November 2025

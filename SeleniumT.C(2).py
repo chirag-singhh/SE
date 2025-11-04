@@ -37,7 +37,7 @@ def run_login_test(test_id, username, password):
         submit_button.click()
         
         # --- 5. Verify Result (Assertion) ---
-        time.sleep(2)
+        time.sleep(10)
         
         # Check for success URL first
         current_url = driver.current_url
